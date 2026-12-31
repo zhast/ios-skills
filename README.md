@@ -36,7 +36,7 @@ Then ask your agent to use the skill, for example: “Use the ios-app-store-scre
 - Keep testing, TestFlight, App Review and public release separate.
 - Scope sensitive operations to explicit authorization; never publish secrets or personal data.
 
-The documentation website includes indexable guides for all seven skills. Each skill contains focused instructions, example commands where useful and links to current official documentation. Platform requirements change, so verify live store requirements rather than relying on a fixed device matrix. The collection contains no production app source, private identifiers, keys, customer data or private screenshots. Scripts are local-only unless the operator deliberately invokes an external release workflow.
+The documentation website includes indexable, illustrated guides for all seven skills, plus a case study using [actual native simulator captures](https://github.com/zhast/subscription-calendar/tree/9612e4a882137c05fb44337063a2bf69d1b05964/Docs) from the public calendar demo. Data in those images is fictional; the original captures are unchanged, and diagrams are labeled illustrative. Each skill contains focused instructions, example commands where useful and links to current official documentation. Platform requirements change, so verify live store requirements rather than relying on a fixed device matrix. The collection contains no production app source, private identifiers, keys, customer data or private screenshots. Scripts are local-only unless the operator deliberately invokes an external release workflow.
 
 ## Contributing
 

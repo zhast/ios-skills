@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
+from visual_examples import card, guide_example
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://zhast.github.io/ios-skills/"
@@ -93,8 +94,9 @@ def build():
         github=REPO+"/blob/main/skills/"+slug+"/SKILL.md"
         schema={"@context":"https://schema.org","@type":"TechArticle","headline":title,"description":description,"url":url,"mainEntityOfPage":url,"inLanguage":"en","isPartOf":{"@type":"WebSite","name":BRAND,"url":BASE},"license":"https://opensource.org/license/mit","author":{"@type":"Organization","name":"iOS Skillbook contributors"}}
         doc=head(title+" | "+BRAND,description,url,"../../style.css",schema)
-        doc+=f'''<body><main class="wrap"><header><a class="brand" href="../../"><span class="glyph" aria-hidden="true">▥</span> {BRAND}</a><a class="repo" href="{REPO}">GitHub ↗</a></header>
+        doc+=f'''<body><main class="wrap"><header><a class="brand" href="../../"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="7" y="5" width="18" height="22" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M11 11h10M11 16h10M11 21h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> {BRAND}</a><a class="repo" href="{REPO}">GitHub ↗</a></header>
 <section class="reference"><nav aria-label="Breadcrumb" class="breadcrumb"><a href="../../">All iOS agent skills</a> / Skill</nav><p class="kicker">OPEN SOURCE · MIT LICENSE</p><h1>{esc(title)}</h1><p class="intro">{esc(description)}</p><div class="actions"><a class="primary" href="{github}">View SKILL.md on GitHub ↗</a><a class="secondary" href="../../#skills">Explore more skills</a></div>
+{guide_example(slug)}
 <article class="skill-content">{render(body.strip())}</article>
 <footer><a href="../../">Back to iOS Skillbook</a><a href="{REPO}/blob/main/LICENSE">MIT License ↗</a></footer></section></main></body></html>'''
         (path/"index.html").write_text(doc,encoding="utf-8")
@@ -103,18 +105,9 @@ def build():
     sitemap+="\n".join("  <url><loc>"+xml_escape(u)+"</loc></url>" for u in urls)+"\n</urlset>\n"
     (ROOT/"docs"/"sitemap.xml").write_text(sitemap)
     home=ROOT/"docs"/"index.html"
-    old=home.read_text()
-    body=old[old.index("<body>"):]
+    body=(ROOT/"tools"/"home-template.html").read_text(encoding="utf-8")
+    body=body.replace("{{CARDS}}","\n".join(card(slug,i) for i,slug in enumerate(CATEGORIES,1)))
     schema={"@context":"https://schema.org","@type":"CollectionPage","name":"iOS Skillbook — Open-source iOS agent skills","url":BASE,"description":"Open-source agent skills for SwiftUI, App Store screenshots, XCUITest, signing, and TestFlight.","isPartOf":{"@type":"WebSite","name":BRAND,"url":BASE},"mainEntity":{"@type":"ItemList","itemListElement":cards},"license":"https://opensource.org/license/mit"}
-    for slug in CATEGORIES:
-        prior=REPO+"/blob/main/skills/"+slug+"/SKILL.md"
-        body=body.replace(f'href="{prior}">Read skill',f'href="skills/{slug}/">Read skill')
-    body=body.replace("iOS Skills home","iOS Skillbook home").replace("> iOS skills</a>","> iOS Skillbook</a>")
-    body=body.replace("<h1>Design. Verify.<br><span>Ship.</span></h1>","<h1>iOS Skillbook.<br><span>Design. Ship.</span></h1>")
-    body=body.replace("Seven practical skills for iOS coding agents. From the first native screenshot to the final App Store review, make the work repeatable and the evidence real.","Seven open-source iOS agent skills for Codex, Claude Code and other coding agents. Build native SwiftUI experiences, capture App Store screenshots, test with XCUITest, and ship through TestFlight and App Store Connect.")
-    body=body.replace("<h2>Skill collection</h2>","<h2>iOS development &amp; App Store skills</h2>")
-    body=body.replace("iOS Skills / an independent open-source collection","iOS Skillbook / independent open-source iOS agent skills")
-    body=body.replace('<a href="https://github.com/zhast/ios-skills/blob/main/LICENSE">MIT License ↗</a></footer>','<span><a href="sitemap.xml">Sitemap</a> · <a href="https://github.com/zhast/ios-skills/blob/main/LICENSE">MIT License ↗</a></span></footer>')
     title="iOS Skillbook — iOS Agent Skills for SwiftUI & App Store"
     desc="Open-source iOS agent skills for Codex and Claude Code: App Store screenshots, SwiftUI UI testing, adaptive layouts, performance, TestFlight and App Review."
     home.write_text(head(title,desc,BASE,"style.css",schema)+body,encoding="utf-8")
