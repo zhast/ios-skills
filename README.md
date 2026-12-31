@@ -1,8 +1,8 @@
-# iOS Skills
+# iOS Skillbook — Open-source iOS agent skills
 
-Practical agent skills for designing, testing and shipping native iOS apps. These are generalized workflows distilled from recurring product development and release work, not a dump of any app's private runbooks or source code.
+Practical skills for Codex, Claude Code and other coding agents to design, test and ship native iOS apps with SwiftUI. These are generalized workflows distilled from recurring product development and release work, not a dump of any app's private runbooks or source code.
 
-[Browse the skills](https://zhast.github.io/ios-skills/) · [MIT license](LICENSE)
+[Browse iOS Skillbook](https://zhast.github.io/ios-skills/) · [MIT license](LICENSE)
 
 | Skill | Use it for |
 |---|---|
@@ -36,8 +36,12 @@ Then ask your agent to use the skill, for example: “Use the ios-app-store-scre
 - Keep testing, TestFlight, App Review and public release separate.
 - Scope sensitive operations to explicit authorization; never publish secrets or personal data.
 
-Each skill contains focused instructions, example commands where useful and links to current official documentation. Platform requirements change, so verify live store requirements rather than relying on a fixed device matrix. The collection contains no production app source, private identifiers, keys, customer data or private screenshots. Scripts are local-only unless the operator deliberately invokes an external release workflow.
+The documentation website includes indexable guides for all seven skills. Each skill contains focused instructions, example commands where useful and links to current official documentation. Platform requirements change, so verify live store requirements rather than relying on a fixed device matrix. The collection contains no production app source, private identifiers, keys, customer data or private screenshots. Scripts are local-only unless the operator deliberately invokes an external release workflow.
 
 ## Contributing
 
 Contributions are welcome. Prefer practical, evidence-driven instructions and reproducible, synthetic examples. Explain how you verified a change and include links to official sources for platform-specific requirements. Keep the scopes distinct and avoid duplicating the agent's generic instructions.
+
+## Build the documentation site
+
+Run `python3 tools/build_docs.py` from the repository root after editing a skill. GitHub Pages serves the static `docs/` directory; no scheduled CI workflow is required.
