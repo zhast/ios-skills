@@ -1,0 +1,26 @@
+---
+name: ios-ui-verification
+description: Validate real gestures, typography, snapshots, accessibility and empty/error states after SwiftUI or UIKit edits.
+---
+
+# Native UI verification
+
+A successful build does not prove that an interface looks right or behaves correctly. Verify the smallest relevant change before broadening the suite.
+
+- Find the intended project, scheme, build configuration and changed UI. Preserve an already working design system unless redesign is requested. Keep baseline screenshots and capture configuration under version control where appropriate.
+- Seed deterministic synthetic states without live backend calls: populated, empty, loading, error, permission-denied and relevant edge cases. Use Debug-only test hooks and verify that normal launch works without them. Use a disposable simulator with separate data/DerivedData; do not reset production or personal records.
+- Run focused unit/snapshot tests and XCUITests that interact with the **real buttons, scroll views, gestures, sheets and navigation**. Assert the visible result after each action. For business-critical data, verify underlying state as well.
+- Capture actual rendered screenshots in light/dark and at standard and large Dynamic Type. Include a compact device. Check target spacing, text wrapping, numeric alignment, overlays, tap targets and safe areas. Verify a before/after screenshot from identical fixtures; explain every material intended change. Never regenerate unrelated golden baselines just to make a test pass.
+- Inspect snapshots at full size and as thumbnails. A pixel diff is a lead, not proof of a bug. Separate intentional design changes from regressions. Keep unexpected diffs and investigate.
+- Use accessibility audits where available; inspect flagged controls at the recorded viewport, and check actual tab order, labels, reachability, color-independent states and reduced motion. Automated audits do not prove VoiceOver speech or physical-device behavior.
+
+Example command (replace selectors after discovering the project):
+```sh
+xcodebuild test -project "$PROJECT" -scheme "$SCHEME" \
+  -destination "id=$SIMULATOR_ID" -derivedDataPath "$DERIVED_DATA" \
+  -parallel-testing-enabled NO -only-testing:"$TEST_IDENTIFIER" \
+  -resultBundlePath "$RESULT_BUNDLE"
+```
+Record candidate SHA, baseline, Xcode/runtime, fixture, device, test counts, screenshots/diffs and unresolved findings. Run a wider suite at consolidation/release, not every unrelated edit. Keep UI checks scoped and avoid background CI workloads unless requested.
+
+References: [XCTest](https://developer.apple.com/documentation/xctest/), [Accessibility](https://developer.apple.com/accessibility/).
