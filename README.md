@@ -2,7 +2,7 @@
 
 # iOS Skillbook
 
-**Seven practical agent skills for designing, testing, and shipping native iOS apps.**
+**Eleven practical agent skills for designing, testing, and shipping native iOS apps.**
 
 For Codex, Claude Code, and other coding agents that support the `SKILL.md` format.
 
@@ -12,12 +12,16 @@ For Codex, Claude Code, and other coding agents that support the `SKILL.md` form
 
 </div>
 
-Most agents can write SwiftUI. Getting the details right, proving the experience works and shipping the correct build is the harder part. These skills turn the recurring work behind real iOS projects into reproducible workflows.
+Most agents can write SwiftUI. Getting the details right, making screens feel coherent, proving the experience works and shipping the correct build is the harder part. These skills turn recurring design decisions and real iOS development work into reproducible workflows.
 
 ## The skills
 
 | Skill | What it helps your agent do |
 |---|---|
+| ✦ [**Visual taste**](skills/ios-visual-taste/SKILL.md) | Refine hierarchy, consistent type, alignment, materials and visual coherence across an app. |
+| ◇ [**Minimal UI**](skills/ios-minimal-ui/SKILL.md) | Make dense screens glanceable, simplify empty and error states, keep consent and actions clear. |
+| 💫 [**Character motion & native graphics**](skills/ios-character-motion/SKILL.md) | Design expressive state-based motion, signal-locked animation, SwiftUI/Metal effects and measured performance. |
+| ◉ [**App icon design**](skills/ios-app-icon-design/SKILL.md) | Explore original vector marks, test small-size silhouettes and validate native icon appearances. |
 | 🎨 [**App Store screenshots**](skills/ios-app-store-screenshots/SKILL.md) | Capture real app screens, compose a coherent gallery, validate dimensions and visual fidelity. |
 | 🔎 [**Native UI verification**](skills/ios-ui-verification/SKILL.md) | Test the actual interactions, states, typography, accessibility and screenshots. |
 | 📱 [**Adaptive iPhone & iPad layouts**](skills/ios-adaptive-layout/SKILL.md) | Fix letterboxing, awkward controls, rotation, split windows and keyboard overlap. |
@@ -26,7 +30,7 @@ Most agents can write SwiftUI. Getting the details right, proving the experience
 | ✅ [**App Store submission**](skills/ios-app-store-submission/SKILL.md) | Prepare screenshots, metadata, privacy disclosures and review notes; verify release status. |
 | 🔐 [**Privacy & physical-device QA**](skills/ios-privacy-and-device-qa/SKILL.md) | Test permissions, HealthKit, Screen Time, camera and BLE without exposing real user data. |
 
-Each link opens the actual reusable instructions, not a prompt gallery. The skills include concrete checks, example commands where useful, and links to authoritative documentation.
+Each link opens the actual reusable instructions, not a prompt gallery. The skills include concrete checks, example commands where useful, and links to authoritative documentation. The motion and icon guides preserve our [curated graphics research](skills/ios-character-motion/references/research.md) and [logo workflow research](skills/ios-app-icon-design/references/research.md), so agents can make informed choices without rediscovering the same tools.
 
 ## Quick start
 
@@ -46,11 +50,21 @@ Then give your agent a specific job:
 
 > Use the ios-app-store-screenshots skill. Capture our actual release candidate with fictional demo data, return the composed gallery and validation results, and don't upload anything.
 
+> Use ios-visual-taste and ios-minimal-ui. Compare the live, saved, missing-data and error screens using the actual app. Standardize its typography and layout; keep missing data and consent honest. Show the before/after screenshots.
+
 > Use ios-animation-performance to investigate the laggy transaction sheet. Measure the same interaction before and after the fix, without changing its visual design.
 
 ## Real project examples
 
-These are actual project captures and release-workflow examples, with synthetic data. In-development apps are shown as prototypes, not as available or finished products.
+The teaching fixture below and the real project captures use synthetic data. In-development apps are shown as prototypes, not as available or finished products.
+
+### Design taste · One glance, not a documentation page
+
+<img src="assets/readme/taste-before-after.png" alt="Original SwiftUI teaching fixture: cluttered walk recap versus aligned rounded duration, meaningful route visualization, and concise missing heart-rate and GPS-gap states" width="100%">
+
+<sub>Actual SwiftUI rendering of an original teaching fixture on macOS, synthetic data. Not an iPhone screenshot or a shipped app. [Reproduce the example](examples/visual-taste/README.md).</sub>
+
+The two screens contain the same facts. The stronger layout gives the primary duration one consistent rounded type role, makes the route the visual detail, removes redundant headings, and preserves the missing reading and GPS gap. A real implementation must make Details available and verify the actual interface at large text. This is the difference between deleting text and improving the design.
 
 ### Big Numbers · Native spending UI
 
@@ -95,8 +109,8 @@ The screenshot workflow keeps the real product UI as the source, builds marketin
 <td align="center"><img src="assets/readme/car-garage.png" alt="Car-spotting prototype with a fictional garage and generated car illustration" width="43%"> <img src="assets/readme/car-album.png" alt="Prototype album of synthetic car pictures" width="43%"><br><sub>Demo collection and photo album</sub></td>
 </tr>
 <tr>
-<td>Health permissions, readable live feedback, workout transitions and real-device verification.</td>
-<td>Photo-picker state, reusable card layouts, persistence and empty-state testing.</td>
+<td>A focused character and consistent zone/metric hierarchy; expressive motion should be synchronized to live data. SwiftUI versus Metal is a measured choice, not a style choice.</td>
+<td>Consistent visual roles across collection and gallery, with reusable cards, empty-state behavior and photo-picker verification.</td>
 </tr>
 </table>
 
@@ -104,10 +118,11 @@ For a runnable open-source component example, see the [SwiftUI subscription cale
 
 ## How we use the skills
 
-1. **Capture** the shipping UI with a deterministic fixture, not an approximation.
-2. **Verify** gestures, visual states, accessibility and layout across relevant devices.
-3. **Measure** animation and scrolling regressions after affected changes; reserve heavier profiling for release candidates.
-4. **Ship** the exact tested build, keeping TestFlight, App Review and public release separate.
+1. **Design** a coherent hierarchy and state language, then remove distractions without hiding meaning.
+2. **Capture** the actual UI with a deterministic fixture, not an approximation.
+3. **Verify** gestures, visual states, accessibility and layout across relevant devices.
+4. **Measure** animation and scrolling regressions after affected changes; reserve heavier profiling for release candidates.
+5. **Ship** the exact tested build, keeping TestFlight, App Review and public release separate.
 
 The skills are deliberately independent so you can add just one to an existing workflow. They generalize recurring production work; private app source, signing secrets, financial and health records, and customer data are not included.
 

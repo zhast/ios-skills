@@ -1,0 +1,31 @@
+---
+name: ios-visual-taste
+description: Art-direct and visually refine existing native iOS interfaces with a coherent type system, hierarchy, composition, and intentional character across screens.
+---
+
+# Native iOS visual taste
+
+Make the app feel like one product, not a collection of individually polished screens. This is a design pass: preserve behavior and the existing brand unless the user asks for a different direction.
+
+## Start with a visual audit
+
+- Capture the actual app with deterministic fictional data. Review a contact sheet of the main flow, dense secondary screens, sheets, empty/error/paused states, light and dark, and compact layouts. Identify a strong existing screen as the reference for its siblings.
+- Name the visual problem in concrete terms: mismatched numeral design or weight, text that has no hierarchy, two competing heroes, orphaned action, an oversized blank area, nested cards, incorrect safe-area alignment, or inconsistent icon scale. Do not fix problems that are not visible or reproducible.
+- Define the visual intent in one sentence (e.g., “a friendly instrument that can be read in one glance”). Derive the type, accent, surface, radius, spacing and motion treatments from that intent.
+
+## Make a small, coherent system
+
+- Establish semantic type roles: display metric, section heading, body/control, supporting label. Use the existing native font design consistently within each role. If a product uses SF Rounded, use the rounded design for recurring duration, balance, and count numerals in all custom states and screens; don't inadvertently fall back to a different design in a recap. Monospaced digits help live counters align without switching typeface. Check the actual rendering, including punctuation and units. Prefer Dynamic Type-scaled roles to hardcoded point sizes.
+- Give each screen one principal visual: a metric, map, character, or action. Size by importance, not by how much data fits. Treat whitespace as a relationship: related elements are closer together, actions are aligned to their content, and secondary controls don't float in the middle of empty space.
+- Choose either a clear primary alignment or an intentionally balanced center. Match horizontal margins and optical icon baselines. Use selective dividers or background changes before adding another rounded container. Avoid identical card weight for unrelated priorities.
+- Use a restrained semantic palette and a consistent material family. Important state must also be distinguishable without color. Keep appearance variants equally legible; do not simply invert colors. Native controls and platform conventions are useful, not visual failures.
+- Keep expressive illustration purposeful and subordinate to the user's task. Do not add random gradients, decorative circles, sparkle fields, arbitrary excessive blur or extra cards just to look “premium.” Preserve delight in a few specific moments instead.
+- If the edit changes a reusable style, find and update all affected uses (including recordings, recaps, settings and accessibility variants) while respecting distinct native system controls. Review [cross-screen examples](references/review-examples.md).
+
+## Verify the design, not just compilation
+
+Render same-fixture before/after at actual layout sizes. At thumbnail scale, check if the eye immediately finds the main metric/action; at full size, check typography, optical alignment, safe areas, contrast and real interactions. Test Dynamic Type, long values, missing readings and permission/error states. If a redesign looks prettier but obscures a decision, adds steps, or sacrifices a real state, revise it.
+
+Deliver a short visual critique, a comparison of the changed screens, the actual design changes, and remaining limitations. Use native UI verification for the broader checks; use the minimal UI skill when reducing copy and secondary information, and character motion for expressive moving elements.
+
+References: [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography), [layout](https://developer.apple.com/design/human-interface-guidelines/layout), [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility).
