@@ -65,7 +65,7 @@ gh skill install zhast/ios-skills --all --agent codex
 gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
 ```
 
-For a user-level installation, add `--scope user`. To review a skill first, use `gh skill preview zhast/ios-skills ios-visual-taste`.
+For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.0`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
 
 **Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
 
@@ -94,7 +94,7 @@ Or select iOS Skillbook from the registered marketplace in the desktop Plugins D
 
 Invoke a bundled skill as `/ios-skillbook:ios-visual-taste` or ask the agent to use `ios-skillbook:ios-visual-taste`. A manually installed skill uses its unprefixed name. [Claude Code plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
 
-Each installation method uses the same 11 skill folders. Local GitHub CLI installation, Claude plugin installation and inventory, and Codex marketplace installation and skill discovery were tested in disposable profiles. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply. The skills CLI example follows its published documentation.
+Each method uses the same 11 skill folders. Verified from the public GitHub repository with GitHub CLI 2.96.0, Claude Code 2.1.321, and Codex CLI 0.180.0-alpha.5.1: all 11 skills and their resources downloaded, and both plugin hosts found all 11. The GitHub CLI test used a disposable project (system-wide lock-file recording was restricted). The plugin tests used disposable profiles. The skills CLI example follows its published documentation. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply.
 
 <details>
 <summary>Manual installation</summary>
