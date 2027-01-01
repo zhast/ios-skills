@@ -12,7 +12,7 @@ A successful build does not prove that an interface looks right or behaves corre
 - Run focused unit/snapshot tests and XCUITests that interact with the **real buttons, scroll views, gestures, sheets and navigation**. Assert the visible result after each action. For business-critical data, verify underlying state as well.
 - Capture actual rendered screenshots in light/dark and at standard and large Dynamic Type. Include a compact device. Check target spacing, text wrapping, numeric alignment, overlays, tap targets and safe areas. Verify a before/after screenshot from identical fixtures; explain every material intended change. Never regenerate unrelated golden baselines just to make a test pass.
 - Inspect snapshots at full size and as thumbnails. A pixel diff is a lead, not proof of a bug. Separate intentional design changes from regressions. Keep unexpected diffs and investigate.
-- Use accessibility audits where available; inspect flagged controls at the recorded viewport, and check actual tab order, labels, reachability, color-independent states and reduced motion. Automated audits do not prove VoiceOver speech or physical-device behavior.
+- Use `try app.performAccessibilityAudit()` on supported XCUITest environments (iOS 17+) after reaching each meaningful screen/state. See [audit recipe](references/accessibility.md) for a real flow and handling issues. Inspect flagged controls at the recorded viewport; check actual tab order, labels, reachability, color-independent states and reduced motion. Use native `Button`/labels, accessible value text for metrics, and meaningful touch regions. Automated audits do not prove VoiceOver or device behavior.
 
 Example command (replace selectors after discovering the project):
 ```sh

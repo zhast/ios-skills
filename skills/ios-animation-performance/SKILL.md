@@ -15,6 +15,7 @@ xcrun simctl io "$SIMULATOR_ID" recordVideo --codec=h264 "$OUTPUT_VIDEO"
 # Exercise the interaction; stop the recording you started using Ctrl-C.
 ```
 Use Instruments and available native signposts/metrics for CPU, main actor, layout and rendering causes. A video encoder or capture process can itself introduce drops; compare conditions and use a real device for hardware frame-rate conclusions.
+   Use `XCTHitchMetric(application: app)` on iOS 26+ in focused XCTest measurement of a repeatable real gesture; avoid mixing idle time with motion without labeling the workload. The SwiftUI instrument in recent Xcode visualizes view update causes, expensive bodies and their relationships; inspect invalidation and list/sheet identity before changing timing. Read [measurement recipe](references/metrics.md) for the actual test pattern, on-device/field metrics and what each measurement means.
 4. Fix identified work (e.g. repeated grouping/filtering while resizing, unnecessary view invalidation, expensive effects, eager work offscreen), not random animation durations. Preserve UX, gesture behavior and visual design. Compare before/after evidence, then add a focused regression test.
 5. Keep fast smoke checks on relevant changes; deeper profiling on affected UI or release candidates. Avoid a recurring expensive CI job by default. Block only on repeatable regressions with explicit thresholds calibrated on a known-good build; do not hide nondeterminism or claim simulator results prove real device performance.
 

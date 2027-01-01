@@ -1,0 +1,19 @@
+# Privacy, encryption and accessibility declaration gates
+
+Do this against the exact signed/distributed candidate and actual supported storefronts; do not infer declarations from app category.
+
+## Privacy manifest is not the privacy label
+
+1. Inventory shipped host, extensions, frameworks, SDKs, storage, actual outbound data and third-party destinations. Review current [privacy manifests](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), [required reason API categories](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [TN3183](https://developer.apple.com/documentation/technotes/tn3183-adding-required-reason-api-entries-to-your-privacy-manifest), and Apple's list of affected SDKs. Determine applicable manifests and each reason from source and actual functionality, not just a name search.
+2. Inspect the built product (`find "$APP_PATH" -name PrivacyInfo.xcprivacy -print`; run `plutil -lint` on each found manifest). Validate content, resource inclusion/locations, categories and allowed reason identifiers, not merely plist syntax. Read Apple's [TN3181 invalid-manifest guidance](https://developer.apple.com/documentation/technotes/tn3181-debugging-invalid-privacy-manifest) when validation reports a specific file/path. Check whether an SDK's manifest is present when required; don't generate fabricated reason codes or claim a missing declaration is exempt.
+3. Compare Xcode's privacy report and actual runtime integrations with App Store privacy labels, permission purpose text, configured entitlements and public privacy policy. They are distinct controls. Keep evidence with synthetic fixtures and inspect distribution behavior without sending real data. If unable to determine a use, resolve it instead of guessing.
+
+## Encryption
+
+Inspect the actual packaged `ITSAppUsesNonExemptEncryption` as well as all linked code using encryption. A true statement that encryption is non-exempt may require additional compliance information or documentation. A false value is appropriate only when no encryption or only qualifying exempt encryption is used, not when the purpose is to bypass a storefront question. Read [Apple's export compliance documentation](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) and [key definition](https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption); ask a qualified reviewer when uncertain.
+
+## Accessibility Nutrition Labels
+
+Use [Apple's current evaluation criteria](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels/) to assess support for each announced feature and platform. The nine labels currently documented are VoiceOver, Voice Control, Larger Text, Dark Interface, Differentiate Without Color Alone, Sufficient Contrast, Reduced Motion, Captions and Audio Descriptions; applicability varies by platform. Confirm the current list, definitions, and submission requirements rather than hardcoding a count or trusting the app's SDK. Apple currently describes a voluntary initial rollout and eventual required disclosure; verify live requirements for the specific submission. A label concerns completing common tasks with the feature, not a single correctly labeled button.
+
+Keep a matrix of app task, relevant accessibility feature, OS/device, verified result and gaps. Simulator XCUITest `performAccessibilityAudit()` helps detect errors but does not validate all assistance behavior (e.g. actual VoiceOver navigation or a physical accessory). Mark only verified support and do not automatically save labels or unrelated declarations when a review action hasn't been authorized. For a new submission, reconcile the final current criteria, metadata and version/build status before asking for or using submission authorization.

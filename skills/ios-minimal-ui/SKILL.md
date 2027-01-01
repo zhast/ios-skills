@@ -24,6 +24,8 @@ Use one hierarchy across populated, incomplete, paused, unavailable, loading, de
 
 Distinguish pending local changes, verified saved data, export success, and actual failure. Never say “saved,” “sent,” “connected,” or “shared” until the corresponding operation succeeds. A short actionable recovery state (“Couldn't save. Retry”) is better than a reassuring falsehood. Destructive actions, consent and external sends should stay clear, deliberate and reversible where possible; cancellation/skip must remain available.
 
+Use `ContentUnavailableView` (iOS 17+) for genuinely unavailable whole-screen content, with a useful recovery action when applicable. For a partially available recap, preserve the primary measured content and conditionally replace only the absent portion; a large system empty view is not necessarily appropriate. `LabeledContent` (iOS 16+) and `Label` communicate real label/value or icon/label relationships. Preserve native Button semantics instead of attaching `onTapGesture` to pretend controls.
+
 Pair unfamiliar pictograms with short labels; common established controls may use a symbol with an accessibility label. Don't remove labels solely because they are accessible to VoiceOver: sighted users also need to know what an ambiguous icon does.
 
 ## Visual exercise

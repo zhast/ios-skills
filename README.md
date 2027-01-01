@@ -30,7 +30,7 @@ Most agents can write SwiftUI. Getting the details right, making screens feel co
 | ✅ [**App Store submission**](skills/ios-app-store-submission/SKILL.md) | Prepare screenshots, metadata, privacy disclosures and review notes; verify release status. |
 | 🔐 [**Privacy & physical-device QA**](skills/ios-privacy-and-device-qa/SKILL.md) | Test permissions, HealthKit, Screen Time, camera and BLE without exposing real user data. |
 
-Each link opens the actual reusable instructions, not a prompt gallery. The skills include concrete checks, example commands where useful, and links to authoritative documentation. The motion and icon guides preserve our [curated graphics research](skills/ios-character-motion/references/research.md) and [logo workflow research](skills/ios-app-icon-design/references/research.md), so agents can make informed choices without rediscovering the same tools.
+Each link opens the actual reusable instructions, not a prompt gallery. The skills include concrete checks, example commands where useful, and links to authoritative documentation. The motion and icon guides preserve our [curated graphics research](skills/ios-character-motion/references/research.md) and [logo workflow research](skills/ios-app-icon-design/references/research.md), so agents can make informed choices without rediscovering the same tools. [Read the independent modern-iOS follow-up and verification notes](RESEARCH.md).
 
 ## Quick start
 

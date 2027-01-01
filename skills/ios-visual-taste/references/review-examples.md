@@ -13,3 +13,5 @@ A repeatable visual critique is more helpful than “make it modern.”
 Do not prescribe a universal rounded font, monochrome palette, center alignment, or card ban. Apply the project's established visual vocabulary to meaningful changes.
 
 For icon-specific craft, use a recognizable, visually distinct mark that works at small sizes before polishing materials; see the app icon design skill. For a tangible exercise, see the repository's [original native SwiftUI recap fixture](https://github.com/zhast/ios-skills/tree/main/examples/visual-taste) (not a production app or simulator claim).
+
+For modern platform-specific examples, use Apple's [Liquid Glass adoption](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) and optional [SwiftUI Agent Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) / [fwc-swiftui-skills](https://github.com/FloWritesCode/fwc-swiftui-skills) references (both MIT when checked). Preserve the app's own taste; use modern APIs as tools, not a mandatory style.
