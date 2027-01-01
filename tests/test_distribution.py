@@ -50,6 +50,9 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("category", entry)
         self.assertEqual(claude["plugins"][0]["source"], "./")
         self.assertEqual(claude["plugins"][0]["version"], plugin["version"])
+        self.assertEqual(claude["metadata"]["version"], plugin["version"])
+        self.assertEqual(claude["metadata"]["description"], plugin["description"])
+        self.assertEqual(claude["plugins"][0]["description"], plugin["description"])
 
     def test_no_automatic_hooks_or_mcp_configuration(self):
         for path in ("plugin.json", ".claude-plugin/plugin.json"):
@@ -64,6 +67,18 @@ class DistributionTests(unittest.TestCase):
         actual = {skill.parent.name for skill in (ROOT / "skills").glob("*/SKILL.md")}
         listed = set(re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", readme))
         self.assertEqual(listed, actual)
+
+    def test_skill_count_matches_packaging_and_readme(self):
+        # A public release should not retain an obsolete package skill count.
+        words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+                 "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen",
+                 "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"]
+        actual = len(list((ROOT / "skills").glob("*/SKILL.md")))
+        description = manifest("plugin.json")["description"]
+        self.assertTrue(description.startswith(words[actual] + " practical agent skills"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("**" + description + "**", readme)
+        self.assertIn(f"Each method uses the same {actual} skill folders.", readme)
 
     def test_references_and_scripts_are_reachable(self):
         for skill in (ROOT / "skills").glob("*/SKILL.md"):

@@ -17,6 +17,8 @@ This curated map distills earlier agent-assisted X/GitHub research (December 202
 | [elkraneo — PostProcessOutline](https://github.com/elkraneo/PostProcessOutline) (MIT) | RealityKit postprocess example on a recent SDK | Useful only if the project genuinely needs RealityKit; validate deployment availability first. |
 | [Google Filament material reference](https://google.github.io/filament/Filament.md.html) | Linear-space lighting, PBR, tone mapping, specular antialiasing | Art/graphics background; do not add its engine for a small native hero. |
 
+The January 2027 widget/in-app motion follow-up vetted additional SwiftUI and WidgetKit references, and corrected the distinction between system-managed widget updates and true in-app frame-driven animation. See ios-widgets-and-live-activities for the original decision and license/source map; do not install unrelated agent skills or import their copies.
+
 Additional tooling: [Sentry MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) (MIT) may help if the agent has no native build, test or screenshot workflow. If existing Xcode, XCUITest and simulator recording work, adding MCP is unnecessary.
 
 ## Ranked decision from the experiments

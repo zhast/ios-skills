@@ -1,5 +1,31 @@
 # Continuous motion and lightweight native 3D
 
+## Choose motion by its cause
+
+| Need | Start with |
+|---|---|
+| One state property changes | A narrowly scoped value animation (`animation(_:value:)`) or explicit `withAnimation` around the intended state mutation. Preserve other layout and interaction. |
+| Responsive gesture / interruptible position | An appropriate spring with measured settling and velocity continuity; avoid chaining unrelated timers. |
+| A few qualitative expression states | `PhaseAnimator` with deliberate phases and a trigger; decide whether to loop, interrupt or return to neutral. |
+| Authored multi-part one-shot reaction | `KeyframeAnimator` with separate tracks for pose/scale/offset and intentional follow-through; avoid heavy operations in its per-frame content. |
+| Continuous idle motion, live phase or signal-locked geometry | A pausable `TimelineView(.animation(minimumInterval:paused:))` around an isolated vector Canvas or localized shader; evaluate a pure pose from elapsed time/rate rather than repeatedly mutating app state. |
+| Complex 2D simulation or 3D materials/rig | Consider SpriteKit, RealityKit or Metal only once the native vector/compact shader solution is demonstrably insufficient. A designer-owned interactive rig may justify an explicitly approved third-party dependency; fixed animation playback is a poor fit for constantly changing live input. |
+
+See [Apple's animation model](https://developer.apple.com/documentation/swiftui/animations), [phase and keyframe guidance](https://developer.apple.com/documentation/swiftui/controlling-the-timing-and-movements-of-your-animations), [animation schedule](https://developer.apple.com/documentation/swiftui/timelineschedule/animation%28minimuminterval%3Apaused%3A%29), and [Canvas](https://developer.apple.com/documentation/swiftui/canvas).
+
+## In-app time-driven vector rig
+
+Use a stable view identity around the render surface. Drive the schedule only while visible and active; the minimum interval is an upper bound on requested frequency, not a guaranteed 60/120 Hz. The display schedule is separate from sensor signal semantics. On each draw sample an elapsed-time or signal phase anchor (monotonic for actual rate integration; a timeline date is a display scheduling input rather than a monotonic clock). Derive body pose, expression, contacts, limb positions and secondary motion from that sample. Do not write `@State` every frame or create a new view identity/timer to retrigger the scene. Store event anchors only when events actually occur, and use fixed-time overrides for regression evidence.
+
+Draw normalized paths inside Canvas with a saved/copyable local graphics context for each transform group:
+
+- Keep habitat, floor, camera and surrounding UI in world space. Translate to the character anchor, apply body lean and a modest volume-preserving squeeze/stretch in body space around a deliberate contact pivot, then draw the body.
+- Each limb, ear, tail or face detail inherits the appropriate local body/head transform, then applies its own pivot and phase lag. Draw controlled back/body/front layers; each component has a single owner. Never draw the original static front limb underneath a replacement animated overlay.
+- Facial detail and belly/tongue markings must stay inside the intended visible silhouette as deformation varies. Clip or mask only the detail that belongs inside the body, not intentionally external appendages. Use analytic overlap, breathing and damped impulse effects sparingly; avoid a full-card rotation that moves habitat, floor and shadows together.
+- An immediate-mode Canvas may reduce view-tree overhead for complex decoration, but individual Canvas paths are not independently interactive/accessibility elements. Keep real controls, critical labels and semantics native outside it. Choose one localized distortion/layer shader only if actual art benefits; group/rasterize drawing only when measured benefit justifies added texture and memory cost.
+
+Measure representative app motion before selecting frame caps, and let cadence slow on lower-power hardware. Stop drawing while inactive/offscreen or covered, without stopping real domain/session logic. Resume the correct phase or neutral pose instead of replaying stale events. Respect reduced motion and thermal/power gating. A continuously animated SwiftUI vector scene does not imply a WidgetKit surface will execute the same schedule.
+
 ## One clock, many effects
 
 Model continuously evolving phase separate from display timing. Use a monotonic clock. With an evolving rate in cycles/second, store a phase and timestamp anchor; on new rates integrate the old rate up to the anchor, then re-anchor with the same phase and apply smoothing to rate. One animation tick derives the pose, secondary pulse, glow and effect progress; it does not create independent timers. Make state evaluation a pure function where possible. Do not fabricate data during a stale signal: freeze, transition to neutral or display missing data deliberately.

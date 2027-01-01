@@ -5,15 +5,15 @@
     "url": "https://github.com/zhast/ios-skills"
   },
   "metadata": {
-    "description": "Eleven practical agent skills for designing, testing, and shipping native iOS apps.",
-    "version": "1.0.5"
+    "description": "Twelve practical agent skills for designing, testing, and shipping native iOS apps.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ios-skillbook",
       "source": "./",
-      "description": "Eleven practical agent skills for designing, testing, and shipping native iOS apps.",
-      "version": "1.0.5",
+      "description": "Twelve practical agent skills for designing, testing, and shipping native iOS apps.",
+      "version": "1.1.0",
       "category": "development",
       "license": "MIT",
       "keywords": [

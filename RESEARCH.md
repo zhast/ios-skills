@@ -18,6 +18,16 @@ An independent audit of the eleven-skill collection identified concrete places w
 
 References: [Apple Liquid Glass](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views), [UIKit screen context](https://developer.apple.com/documentation/uikit/uiscreen/main), [SwiftUI performance Instruments](https://developer.apple.com/videos/play/wwdc2025/306/), [Metal profiling](https://developer.apple.com/videos/play/wwdc2026/388/), [XCTest accessibility audits](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit%28for%3A_%3A%29), [privacy manifests](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files), [Accessibility Nutrition Labels](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels/), [Icon Composer](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer).
 
+## Native widgets and continuous vector motion follow-up (January 2027)
+
+A distinct system-surface skill is justified because WidgetKit and ActivityKit update, interaction, rendering and lifetime rules are different from the host app's motion renderer. Added [widgets and Live Activities](skills/ios-widgets-and-live-activities/SKILL.md) without copying an outside skill; expanded the existing [character motion](skills/ios-character-motion/SKILL.md) decision tree and shared-cast art verification.
+
+Primary Apple documentation supports data-change transitions of at most two seconds, App Intent interactions and timeline-aware date/progress views. Typical daily provider refresh estimates are different from scheduled entry counts, and exact presentation timing is system managed. A public font/timer animation experiment is not proven on physical current OS hardware; a failed simulator timer control is inconclusive and must not be sold as proof. Keep experimental private/internal animation paths and unsupported background behavior out of production. See the [physical QA and optional reference/license map](skills/ios-widgets-and-live-activities/references/widget-state-and-verification.md).
+
+The key WidgetKit/AppIntent/timer/progress/Canvas API shapes also type-checked with iOS 17 deployment guards against the installed Xcode 27.2 SDK. That is compile-time confirmation only, not physical widget animation or shipping proof.
+
+The implementation guidance also incorporates real native art review lessons: isolated body/limb space, one layer owner per component, no facial-detail spill or unwanted environment rotation, fixed-camera whole-cast comparison, actual widget captures, canonical art shared across surfaces, and an independently verified compiled app icon. No private code or screenshots from those experiments are included.
+
 ## Complementary reading, not dependencies
 
 - [Paul Hudson's SwiftUI Agent Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) and [Antoine van der Lee's SwiftUI Expert](https://github.com/AvdLee/SwiftUI-Agent-Skill): native design, accessibility, animation and performance practice. Prefer reading the specific current sections over blanket adoption.

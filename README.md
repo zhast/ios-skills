@@ -2,7 +2,7 @@
 
 # iOS Skillbook
 
-**Eleven practical agent skills for designing, testing, and shipping native iOS apps.**
+**Twelve practical agent skills for designing, testing, and shipping native iOS apps.**
 
 For Codex, Claude Code, and other coding agents that support the `SKILL.md` format.
 
@@ -49,6 +49,7 @@ Use the skills for [expressive characters](#native-characters-and-metal), [App S
 | ✦ [**Visual taste**](skills/ios-visual-taste/SKILL.md) | Refine hierarchy, consistent type, alignment, materials and visual coherence across an app. |
 | ◇ [**Minimal UI**](skills/ios-minimal-ui/SKILL.md) | Make dense screens glanceable, simplify empty and error states, keep consent and actions clear. |
 | 💫 [**Character motion & native graphics**](skills/ios-character-motion/SKILL.md) | Design expressive state-based motion, signal-locked animation, SwiftUI/Metal effects and measured performance. |
+| ◫ [**Widgets & Live Activities**](skills/ios-widgets-and-live-activities/SKILL.md) | Build glanceable, interactive WidgetKit surfaces and verify real timeline behavior, appearance and lifecycle on devices. |
 | ◉ [**App icon design**](skills/ios-app-icon-design/SKILL.md) | Explore original vector marks, test small-size silhouettes and validate native icon appearances. |
 | 🎨 [**App Store screenshots**](skills/ios-app-store-screenshots/SKILL.md) | Capture real app screens, compose a coherent gallery, validate dimensions and visual fidelity. |
 | 🔎 [**Native UI verification**](skills/ios-ui-verification/SKILL.md) | Test the actual interactions, states, typography, accessibility and screenshots. |
@@ -71,7 +72,7 @@ gh skill install zhast/ios-skills --all --agent codex
 gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
 ```
 
-For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.5`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
+For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.1.0`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
 
 **Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
 
@@ -100,7 +101,7 @@ Or select iOS Skillbook from the registered marketplace in the desktop Plugins D
 
 Invoke a bundled skill as `/ios-skillbook:ios-visual-taste` or ask the agent to use `ios-skillbook:ios-visual-taste`. A manually installed skill uses its unprefixed name. [Claude Code plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
 
-Each method uses the same 11 skill folders. Verified from the public GitHub repository with GitHub CLI 2.96.0, Claude Code 2.1.321, and Codex CLI 0.180.0-alpha.5.1: all 11 skills and their resources downloaded, and both plugin hosts found all 11. The GitHub CLI test used a disposable project (system-wide lock-file recording was restricted). The plugin tests used disposable profiles. The skills CLI example follows its published documentation. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply. The screenshot composer runs locally with the macOS Swift toolchain; it does not require an external service.
+Each method uses the same 12 skill folders. The GitHub CLI and plugin layouts share a single source, and automated distribution tests check manifests, entrypoints and resource reachability. Earlier 11-skill releases were also tested from the public GitHub repository using GitHub CLI 2.96.0, Claude Code 2.1.321, and Codex CLI 0.180.0-alpha.5.1 with disposable project/profile installs. The skills CLI example follows its published documentation. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply. The screenshot composer runs locally with the macOS Swift toolchain; it does not require an external service.
 
 <details>
 <summary>Manual installation</summary>
@@ -128,6 +129,8 @@ For Claude Code use its [documented skill directories](https://code.claude.com/d
 > Use ios-visual-taste and ios-minimal-ui. Compare the live, saved, missing-data and error screens using the actual app. Standardize its typography and layout; keep missing data and consent honest. Show the before/after screenshots.
 
 > Use ios-animation-performance to investigate the laggy transaction sheet. Measure the same interaction before and after the fix, without changing its visual design.
+
+> Use ios-widgets-and-live-activities and ios-character-motion to make a real interactive character widget. Reuse its art from the app, test the installed system surface and show what is verified on device versus still unproven.
 
 ## Real project examples
 
