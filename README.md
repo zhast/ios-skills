@@ -38,13 +38,15 @@ Clone the repository and copy whichever skill your project needs. For example, i
 
 ```sh
 git clone https://github.com/zhast/ios-skills.git
-SKILLS="${CODEX_HOME:-$HOME/.codex}/skills"
+SKILLS="$HOME/.agents/skills"
 mkdir -p "$SKILLS"
 DEST="$SKILLS/ios-app-store-screenshots"
 test ! -e "$DEST" && cp -R ios-skills/skills/ios-app-store-screenshots "$DEST"
 ```
 
-For another agent, review the chosen `SKILL.md` and place its directory in that agent's supported skills location. Install only the skills you need; the example above won't overwrite an existing skill.
+This is the current [Codex user-level skill directory](https://developers.openai.com/codex/skills). For a project-scoped installation instead, use that project's `.agents/skills` directory. Copy the entire chosen skill folder, including `references/` and `scripts/` when present. Restart the client if skill discovery doesn't refresh; look for the name in the skill selector or use `$ios-app-store-screenshots` explicitly.
+
+For Claude Code use its [documented skill directories](https://code.claude.com/docs/en/skills): `~/.claude/skills` for your user, or `.claude/skills` inside the project. Other agents may use different paths; review their instructions. Install only the skills you need; the example above won't overwrite an existing skill.
 
 Then give your agent a specific job:
 
