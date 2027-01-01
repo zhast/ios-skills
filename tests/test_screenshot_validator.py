@@ -14,15 +14,15 @@ import zlib
 
 VALIDATOR=Path(__file__).resolve().parents[1]/"skills/ios-app-store-screenshots/scripts/validate_screenshots.py"
 
-def fixture(path, alpha=False, color=24, text=False):
+def fixture(path, alpha=False, color=24, text=False, width=8, height=12):
     def chunk(kind, data):
         return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data)&0xffffffff)
     pixel=bytes([color, 32, 26]+([255] if alpha else []))
     png=b"\x89PNG\r\n\x1a\n"
-    png+=chunk(b"IHDR",struct.pack(">2I5B",8,12,8,6 if alpha else 2,0,0,0))
+    png+=chunk(b"IHDR",struct.pack(">2I5B",width,height,8,6 if alpha else 2,0,0,0))
     if text:
         png+=chunk(b"tEXt",b"Comment\x00synthetic test metadata")
-    png+=chunk(b"IDAT",zlib.compress((b"\x00"+pixel*8)*12))+chunk(b"IEND",b"")
+    png+=chunk(b"IDAT",zlib.compress((b"\x00"+pixel*width)*height))+chunk(b"IEND",b"")
     path.write_bytes(png)
 
 @unittest.skipUnless(Path("/usr/bin/sips").exists(),"requires macOS sips")
@@ -54,6 +54,17 @@ class ScreenshotValidatorTest(unittest.TestCase):
 
     def test_dimensions(self):
         self.assertFalse(self.inspect([self.a],"9x12")["passed"])
+
+    def test_separate_display_slots_reject_swapped_assets(self):
+        # Tiny synthetic stand-ins: the production slot sizes come from current Apple specs.
+        outer = self.root / "outer.png"
+        inner = self.root / "inner.png"
+        fixture(outer, width=8, height=12)
+        fixture(inner, width=14, height=20)
+        self.assertTrue(self.inspect([outer], "8x12")["passed"])
+        self.assertTrue(self.inspect([inner], "14x20")["passed"])
+        self.assertFalse(self.inspect([inner], "8x12")["passed"])
+        self.assertFalse(self.inspect([outer], "14x20")["passed"])
 
     def test_duplicate(self):
         self.assertFalse(self.inspect([self.a,self.a])["passed"])

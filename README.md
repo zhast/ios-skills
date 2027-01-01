@@ -71,7 +71,7 @@ gh skill install zhast/ios-skills --all --agent codex
 gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
 ```
 
-For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.3`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
+For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.4`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
 
 **Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
 
