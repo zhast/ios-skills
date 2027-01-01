@@ -26,13 +26,21 @@ Most agents can write SwiftUI. Getting the design right, proving the experience 
 
 ## See it work
 
-> Use ios-visual-taste and ios-minimal-ui to refine our saved workout and missing-heart-rate screens. Keep the behavior and consent intact. Show matched before/after captures and test large text.
+**Native graphics, real app screens, and usable release assets.** These are examples from actual projects, not generated mockups masquerading as shipping UI.
 
-<img src="assets/readme/taste-before-after.png" alt="Original SwiftUI teaching fixture: cluttered walk recap versus aligned rounded duration, meaningful route visualization, and concise missing heart-rate and GPS-gap states" width="100%">
+<img src="assets/readme/metal-zone-palette.png" alt="Five colorful dimensional heart characters in native Metal, with warm contact shadows in light mode and localized glowing limbs in dark mode" width="100%">
 
-<sub>Original SwiftUI teaching fixture rendered on macOS with synthetic data, not an iPhone screenshot or a recorded agent run. [Reproduce the example](examples/visual-taste/README.md).</sub>
+<sub>BeatMeter · Experimental native Metal renderer, five synthetic zone inputs in both appearances. [Character motion and graphics](skills/ios-character-motion/SKILL.md).</sub>
 
-Same facts, clearer hierarchy: one rounded duration style, a prominent route, fewer repeated labels, and honest missing readings. The skills also require checking the real app at larger text sizes. See more [real project examples](#real-project-examples) below.
+<table>
+<tr>
+<td width="33%" align="center"><img src="assets/readme/dirt-onboarding.png" alt="A mint axolotl peeks over a native interactive limit dial" width="84%"><br><sub>Interactive onboarding</sub></td>
+<td width="33%" align="center"><img src="assets/readme/dirt-mascots.png" alt="Six illustrated characters in the actual native mascot picker" width="84%"><br><sub>Character system</sub></td>
+<td width="33%" align="center"><img src="assets/readme/dirt-streak.png" alt="Native Dirt screen with a mascot celebration and fictional app limits" width="84%"><br><sub>Expressive progress</sub></td>
+</tr>
+</table>
+
+Use the skills for [expressive characters](#native-characters-and-metal), [App Store assets](#app-store-screenshot-maker), or [real before-and-after UI](#real-project-examples). All project data shown here is synthetic; see [image provenance](assets/readme/SOURCE.md).
 
 ## The skills
 
@@ -63,7 +71,7 @@ gh skill install zhast/ios-skills --all --agent codex
 gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
 ```
 
-For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.1`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
+For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.2`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
 
 **Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
 
@@ -92,7 +100,7 @@ Or select iOS Skillbook from the registered marketplace in the desktop Plugins D
 
 Invoke a bundled skill as `/ios-skillbook:ios-visual-taste` or ask the agent to use `ios-skillbook:ios-visual-taste`. A manually installed skill uses its unprefixed name. [Claude Code plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
 
-Each method uses the same 11 skill folders. Verified from the public GitHub repository with GitHub CLI 2.96.0, Claude Code 2.1.321, and Codex CLI 0.180.0-alpha.5.1: all 11 skills and their resources downloaded, and both plugin hosts found all 11. The GitHub CLI test used a disposable project (system-wide lock-file recording was restricted). The plugin tests used disposable profiles. The skills CLI example follows its published documentation. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply.
+Each method uses the same 11 skill folders. Verified from the public GitHub repository with GitHub CLI 2.96.0, Claude Code 2.1.321, and Codex CLI 0.180.0-alpha.5.1: all 11 skills and their resources downloaded, and both plugin hosts found all 11. The GitHub CLI test used a disposable project (system-wide lock-file recording was restricted). The plugin tests used disposable profiles. The skills CLI example follows its published documentation. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply. The screenshot composer runs locally with the macOS Swift toolchain; it does not require an external service.
 
 <details>
 <summary>Manual installation</summary>
@@ -145,33 +153,79 @@ The UI verification and adaptive-layout skills check both appearance modes and m
 
 These are local simulator observations, not physical-device frame-rate guarantees. XCTest time includes gesture synthesis and idle waits.
 
-### Screen Time Roulette · early native gallery
+### Native characters and Metal
+
+The [character-motion skill](skills/ios-character-motion/SKILL.md) covers both simple hand-drawn characters and high-quality native graphics. The art brief comes first: recognizable silhouette, friendly expression, consistent perspective, distinct movement and a clear relationship to the UI.
+
+<img src="assets/readme/metal-pulse-study.png" alt="Nine matched Metal frames comparing earlier heart-shaped echo, soft glow, and close echo for running, walking and cycling" width="100%">
+
+<sub>Actual matched Metal render study at fixed phases and camera. Glow and trail alternatives change the feeling without changing the measured workout state.</sub>
+
+<details>
+<summary><b>Play the native motion study</b> · animation, fixed phases, recovery and light/dark comparison</summary>
+
+<img src="assets/readme/metal-motion.webp" alt="Animated native Metal comparison: run, walk and cycle in separate lanes, with synthetic zone colors and a shared recovery pose" width="100%">
+
+<sub>12-second silent animation from the native Metal study, compressed for the README (15 frames per second); not a performance benchmark.</sub>
+
+<img src="assets/readme/metal-beat-phases.png" alt="Seven phase samples of the same synthetic 132 BPM beat, with timed expanding heart echoes" width="100%">
+
+<img src="assets/readme/metal-recovery.png" alt="Eight transition samples for walking running and cycling, settling into the same friendly resting pose and returning to movement" width="100%">
+
+<img src="assets/readme/metal-lighting-study.png" alt="Before and after comparison of lit-box background, localized shadow and restored glow-stick limbs in dark and light modes" width="100%">
+
+The prototype advanced from a detached studio-like background to localized grounding, from bulky limbs to compact luminous strokes, and from indiscriminate decoration to contact-driven effects. A walking step emits a small ground ripple; a simplified cycle trail attaches to the rear wheel. Pause removes the prop through a transition rather than popping it off. Real-time Metal is an opt-in development study, not the default released renderer. These are simulator/native render studies, not a device energy benchmark.
+
+</details>
+
+**A lighter approach: original 2D mascots**
+
+Dirt uses a shared illustrated character system: big rounded forms, simple recognizable faces, common outline weights, a small set of character-specific details, and expressions/props that change by state. The mascot participates in the task (holding the dial or celebrating progress), rather than sitting in an unrelated decorative frame. The UI remains usable when animation is disabled. The [mascot design recipe](skills/ios-character-motion/references/mascot-design.md) explains how to create and verify such characters without copying other apps' art.
+
+### App Store screenshot maker
+
+The [screenshot skill](skills/ios-app-store-screenshots/SKILL.md) starts with the real candidate, not a design mockup. Order a small set of distinct stories, capture each with reproducible demo data, and compose outside the UI. The native interface and numbers stay intact.
+
+<img src="assets/readme/beatmeter-store-gallery.png" alt="Actual five-panel BeatMeter App Store gallery including demo heart rate, zone target, workout summary, history, and first-use Health setup" width="100%">
+
+<sub>BeatMeter 1.0 · Five actual compositions from native iPhone captures, checked for two display slots. The sample readings and workout history are fictional.</sub>
+
+**Try the bundled screenshot maker:** a real native screen on the left, a fresh composition produced by the included local tool on the right.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/readme/roulette-limits.png" alt="The actual native screen-time limits dashboard in the simulator" width="72%"><br><sub>01 — Native capture, reproducible demo fixture</sub></td>
-<td width="50%" align="center"><img src="assets/readme/roulette-store.png" alt="Illustrative App Store gallery panel assembled from the real native dashboard screenshot" width="72%"><br><sub>02 — Designed App Store gallery panel</sub></td>
+<td align="center" width="50%"><img src="assets/readme/screenshot-native.png" alt="Unaltered native BeatMeter demo workout capture before composition" width="72%"><br><sub>01 · Actual native capture</sub></td>
+<td align="center" width="50%"><img src="assets/readme/screenshot-composed.png" alt="Local screenshot maker composition with headline and subtitle outside the unchanged native UI" width="72%"><br><sub>02 · Generated panel, full UI preserved</sub></td>
 </tr>
 </table>
 
-The screenshot workflow keeps the real product UI as the source, builds marketing compositions around it, and validates the resulting export sizes. This is a prepared gallery concept, not a claim of a submitted or live listing.
+```sh
+swift skills/ios-app-store-screenshots/scripts/compose_screenshot.swift \
+  capture.png panel.png recipe.json > panel-receipt.json
+```
 
-### Other projects in development
+[Recipe and validation workflow](skills/ios-app-store-screenshots/SKILL.md). The small dependency-free macOS compositor outputs a standard RGB PNG, exact UI rectangle and hashes. It does not capture or publish anything by itself. This simple example is a **new** tool demonstration, not the originally uploaded composition.
+
+For simpler galleries, native captures alone can be the finished assets: the Dirt onboarding, progress and character-picker screens above are from its 1.0 review candidate. Its gallery was checked per device family rather than stretching the phone artwork onto iPad.
+
+### Visual taste · matched teaching fixture
+
+<img src="assets/readme/taste-before-after.png" alt="Original SwiftUI teaching fixture: cluttered walk recap versus aligned rounded duration, meaningful route visualization, and concise missing heart-rate and GPS-gap states" width="100%">
+
+<sub>Original SwiftUI teaching fixture rendered on macOS with synthetic data, not a recorded iPhone or agent run. [Reproduce the fixture](examples/visual-taste/README.md).</sub>
+
+Same facts, clearer hierarchy: one rounded duration style, a prominent route, fewer repeated labels, and honest missing readings.
+
+### Car spotting · collectible garage
 
 <table>
 <tr>
-<th width="50%">BeatMeter · workout zones</th>
-<th width="50%">Car spotting · collectible garage</th>
-</tr>
-<tr>
-<td align="center"><img src="assets/readme/beatmeter-workout.png" alt="BeatMeter synthetic run showing 136 beats per minute and Zone 2" width="43%"> <img src="assets/readme/beatmeter-summary.png" alt="Synthetic run summary with time in heart-rate zones" width="43%"><br><sub>Native demo workout and summary</sub></td>
-<td align="center"><img src="assets/readme/car-garage.png" alt="Car-spotting prototype with a fictional garage and generated car illustration" width="43%"> <img src="assets/readme/car-album.png" alt="Prototype album of synthetic car pictures" width="43%"><br><sub>Demo collection and photo album</sub></td>
-</tr>
-<tr>
-<td>A focused character and consistent zone/metric hierarchy; expressive motion should be synchronized to live data. SwiftUI versus Metal is a measured choice, not a style choice.</td>
-<td>Consistent visual roles across collection and gallery, with reusable cards, empty-state behavior and photo-picker verification.</td>
+<td width="50%" align="center"><img src="assets/readme/car-garage.png" alt="Car-spotting prototype with fictional garage and generated car illustration" width="70%"></td>
+<td width="50%" align="center"><img src="assets/readme/car-album.png" alt="Prototype album of synthetic car pictures" width="70%"></td>
 </tr>
 </table>
+
+Consistent visual roles across collection and gallery, with reusable cards, empty-state behavior and photo-picker verification.
 
 For a runnable open-source component example, see the [SwiftUI subscription calendar](https://github.com/zhast/subscription-calendar), which uses a deterministic fixture and public simulator captures.
 

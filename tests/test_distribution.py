@@ -90,7 +90,8 @@ class DistributionTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         images = set(re.findall(r'src="(assets/readme/[^"\s]+)"', readme))
         actual = {path.relative_to(ROOT).as_posix()
-                  for path in (ROOT / "assets/readme").glob("*.png")}
+                  for path in (ROOT / "assets/readme").iterdir()
+                  if path.suffix in {".png", ".webp"}}
         self.assertEqual(images, actual)
 
 

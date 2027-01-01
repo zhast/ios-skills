@@ -30,6 +30,31 @@ For a gallery, drive each state through normal navigation or a test-only fixture
 ## 3. Compose without altering app pixels
 If a branded gallery is requested, add a short benefit-led headline and consistent margins outside the native UI. A device frame is optional, not a prerequisite. Use image generation only for original decorative assets or concept exploration, not to redraw UI or invent unavailable features. Use approved/licensed fonts, illustrations, and frames. Ensure every screenshot can be read at storefront thumbnail size. Preserve the exact screen image, including the current brand typography, text and numeric values. If the stored screenshot differs from the shipping UI, recapture instead of patching text into it.
 
+### Optional: local screenshot maker
+
+For a simple text-led composition, use the included macOS Swift [compositor](scripts/compose_screenshot.swift). It centers a proportional fit of the **entire** native capture, never upscales, and draws headlines outside the UI. It accepts opaque PNG/JPEG, outputs fresh sRGB PNG, removes optional EXIF/text chunks, rejects unreadably long headings, and prints a source/output SHA-256 plus the exact top-left pixel rectangle for readback. It makes no store changes and does not grab a screenshot itself.
+
+Create `recipe.json` with the target size (verify the actual slot first) and brand colors. Use 1–3 explicit headline lines, an optional last-line accent color, and an optional short subtitle.
+
+```json
+{
+  "width": 1320,
+  "height": 2868,
+  "background": "#100F13",
+  "foreground": "#F8F8F4",
+  "accent": "#D0FF45",
+  "headline": ["Your heart rate.", "Your zone."],
+  "subtitle": "See both with a compatible sensor."
+}
+```
+
+```sh
+swift scripts/compose_screenshot.swift capture.png panel.png recipe.json > panel-receipt.json
+python3 scripts/validate_screenshots.py --size 1320x2868 panel.png
+```
+
+The default is intentionally plain and frame-free; choose a custom layout when a gallery requires more art direction. For a bespoke composer, retain the same source and output digests, record the crop rectangle/scale per shot, and verify the rendered UI rectangle by independently rendering the source's declared crop/fit with the same color space and resampling. A 1:1 placement of RGB pixels should compare exactly; a resized placement necessarily resamples. Reject altered numerals, unjustified aspect-ratio changes, fake status bars, clipped interactions, or invented controls. Keep the full native capture for provenance.
+
 ## 4. Validate and deliver
 Inspect every final image at full size and thumbnail scale, including edges, type, contrast and order. Use the included read-only validator with sizes copied from the current official specification for the selected slot:
 ```sh

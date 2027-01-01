@@ -10,6 +10,8 @@ Give a character a consistent identity and physically coherent movement while pr
 
 ## Create a motion language
 
+For original cartoon or dimensional mascot art, first use the [mascot design recipe](references/mascot-design.md): silhouette, facial identity, consistent geometry and a state/expression board.
+
 - Define the silhouette, facial expression, material and camera before adding effects. Storyboard idle, active, transition, pause/recovery and missing-data states. Different actions need genuinely different poses, contact timing and cadence, not only different speeds. Check arms, legs, body, wheels and shadows in the **same** camera/perspective. Attach limbs to stable body-space anchors; layer them correctly rather than letting them clip through the body.
 - Make emotion readable at small scale. A tired character can bend forward, hands braced, breathe visibly, and retain a friendly open expression; do not confuse sleep or sadness with exertion. Keep nonessential props optional. Use stretch, anticipation, follow-through and one restrained overshoot; honor the existing art style.
 - Use effects to tell the user's state, not to fill the background. Prefer a soft contact shadow on light backgrounds and localized reflected light on dark ones. Let glowing elements share a coherent color, use a soft edge instead of a hard neon outline when appropriate, and preserve non-emissive facial features for expression. A trail should emerge from a real moving contact, recede on pause and obey the viewpoint. Avoid random sparkles, wallpaper-like swirls or strobing.
