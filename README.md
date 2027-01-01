@@ -6,13 +6,35 @@
 
 For Codex, Claude Code, and other coding agents that support the `SKILL.md` format.
 
-<img src="assets/readme/hero.png" alt="Actual native demo captures from Big Numbers, BeatMeter, Screen Time Roulette, and a car-spotting prototype" width="100%">
-
-[**Browse skills**](#the-skills) · [**Quick start**](#quick-start) · [**Real examples**](#real-project-examples) · [**MIT License**](LICENSE)
+[**Install**](#install) · [**See it work**](#see-it-work) · [**Browse skills**](#the-skills) · [**Real examples**](#real-project-examples) · [**MIT License**](LICENSE)
 
 </div>
 
-Most agents can write SwiftUI. Getting the details right, making screens feel coherent, proving the experience works and shipping the correct build is the harder part. These skills turn recurring design decisions and real iOS development work into reproducible workflows.
+**Add the full skillbook to your Codex project** (GitHub CLI, preview):
+
+```sh
+gh skill install zhast/ios-skills --all --agent codex
+```
+
+**Or choose an agent and skills interactively** ([skills CLI](https://github.com/vercel-labs/skills)):
+
+```sh
+npx skills add zhast/ios-skills
+```
+
+<img src="assets/readme/hero.png" alt="Actual native demo captures from Big Numbers, BeatMeter, Screen Time Roulette, and a car-spotting prototype" width="100%">
+
+Most agents can write SwiftUI. Getting the design right, proving the experience works, and shipping the exact build are harder. These are the workflows we use to do all three.
+
+## See it work
+
+> Use ios-visual-taste and ios-minimal-ui to refine our saved workout and missing-heart-rate screens. Keep the behavior and consent intact. Show matched before/after captures and test large text.
+
+<img src="assets/readme/taste-before-after.png" alt="Original SwiftUI teaching fixture: cluttered walk recap versus aligned rounded duration, meaningful route visualization, and concise missing heart-rate and GPS-gap states" width="100%">
+
+<sub>Original SwiftUI teaching fixture rendered on macOS with synthetic data, not an iPhone screenshot or a recorded agent run. [Reproduce the example](examples/visual-taste/README.md).</sub>
+
+Same facts, clearer hierarchy: one rounded duration style, a prominent route, fewer repeated labels, and honest missing readings. The skills also require checking the real app at larger text sizes. See more [real project examples](#real-project-examples) below.
 
 ## The skills
 
@@ -32,7 +54,50 @@ Most agents can write SwiftUI. Getting the details right, making screens feel co
 
 Each link opens the actual reusable instructions, not a prompt gallery. The skills include concrete checks, example commands where useful, and links to authoritative documentation. The motion and icon guides preserve our [curated graphics research](skills/ios-character-motion/references/research.md) and [logo workflow research](skills/ios-app-icon-design/references/research.md), so agents can make informed choices without rediscovering the same tools. [Read the independent modern-iOS follow-up and verification notes](RESEARCH.md).
 
-## Quick start
+## Install
+
+Choose **one** installation method to avoid duplicate skill names. The GitHub CLI installs to a project by default; install a single skill instead of the full collection if you prefer.
+
+**GitHub CLI** ([preview documentation](https://cli.github.com/manual/gh_skill_install)):
+
+```sh
+gh skill install zhast/ios-skills --all --agent codex
+gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
+```
+
+For a user-level installation, add `--scope user`. To review a skill first, use `gh skill preview zhast/ios-skills ios-visual-taste`.
+
+**Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
+
+```sh
+npx skills add zhast/ios-skills
+npx skills add zhast/ios-skills --skill ios-visual-taste -a codex
+```
+
+This third-party CLI supports interactive selection and collects anonymous install statistics by default; see its [telemetry documentation](https://github.com/vercel-labs/skills#telemetry) for opt-out.
+
+**Codex plugin:** On versions with the `codex plugin` commands, add the repository as a marketplace and install the package:
+
+```sh
+codex plugin marketplace add zhast/ios-skills
+codex plugin add ios-skillbook@ios-skillbook
+```
+
+Or select iOS Skillbook from the registered marketplace in the desktop Plugins Directory. [Codex plugin documentation](https://developers.openai.com/codex/plugins/build).
+
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add zhast/ios-skills
+/plugin install ios-skillbook@ios-skillbook
+```
+
+Invoke a bundled skill as `/ios-skillbook:ios-visual-taste` or ask the agent to use `ios-skillbook:ios-visual-taste`. A manually installed skill uses its unprefixed name. [Claude Code plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+
+Each installation method uses the same 11 skill folders. Local GitHub CLI installation, Claude plugin installation and inventory, and Codex marketplace installation and skill discovery were tested in disposable profiles. The package adds no MCP servers or lifecycle hooks; normal agent permissions still apply. The skills CLI example follows its published documentation.
+
+<details>
+<summary>Manual installation</summary>
 
 Clone the repository and copy whichever skill your project needs. For example, install the App Store screenshots skill for Codex:
 
@@ -48,7 +113,9 @@ This is the current [Codex user-level skill directory](https://developers.openai
 
 For Claude Code use its [documented skill directories](https://code.claude.com/docs/en/skills): `~/.claude/skills` for your user, or `.claude/skills` inside the project. Other agents may use different paths; review their instructions. Install only the skills you need; the example above won't overwrite an existing skill.
 
-Then give your agent a specific job:
+</details>
+
+### Try these tasks
 
 > Use the ios-app-store-screenshots skill. Capture our actual release candidate with fictional demo data, return the composed gallery and validation results, and don't upload anything.
 
@@ -58,15 +125,7 @@ Then give your agent a specific job:
 
 ## Real project examples
 
-The teaching fixture below and the real project captures use synthetic data. In-development apps are shown as prototypes, not as available or finished products.
-
-### Design taste · One glance, not a documentation page
-
-<img src="assets/readme/taste-before-after.png" alt="Original SwiftUI teaching fixture: cluttered walk recap versus aligned rounded duration, meaningful route visualization, and concise missing heart-rate and GPS-gap states" width="100%">
-
-<sub>Actual SwiftUI rendering of an original teaching fixture on macOS, synthetic data. Not an iPhone screenshot or a shipped app. [Reproduce the example](examples/visual-taste/README.md).</sub>
-
-The two screens contain the same facts. The stronger layout gives the primary duration one consistent rounded type role, makes the route the visual detail, removes redundant headings, and preserves the missing reading and GPS gap. A real implementation must make Details available and verify the actual interface at large text. This is the difference between deleting text and improving the design.
+These real project captures use synthetic data. In-development apps are shown as prototypes, not as available or finished products.
 
 ### Big Numbers · Native spending UI
 

@@ -1,6 +1,7 @@
 ---
 name: ios-animation-performance
 description: Detect repeatable visual stutters after UI changes with calibrated frame evidence and small, change-triggered regression tests.
+license: MIT
 ---
 
 # Animation and scroll performance

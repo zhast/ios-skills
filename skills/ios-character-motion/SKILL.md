@@ -1,6 +1,7 @@
 ---
 name: ios-character-motion
 description: Design and implement purposeful native iOS character animation, live data-synchronized poses, expressive state transitions, and restrained SwiftUI or Metal effects.
+license: MIT
 ---
 
 # Character motion and native graphics

@@ -1,6 +1,7 @@
 ---
 name: ios-privacy-and-device-qa
 description: Validate permission-dependent and hardware workflows carefully, without accessing personal data or confusing simulated behavior with real evidence.
+license: MIT
 ---
 
 # Privacy and physical-device QA

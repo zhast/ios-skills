@@ -1,6 +1,7 @@
 ---
 name: ios-ui-verification
 description: Validate real gestures, typography, snapshots, accessibility and empty/error states after SwiftUI or UIKit edits.
+license: MIT
 ---
 
 # Native UI verification

@@ -1,6 +1,7 @@
 ---
 name: ios-app-store-submission
 description: Prepare honest metadata, privacy and review materials, choose the exact build and verify submission or release stages.
+license: MIT
 ---
 
 # App Store submission

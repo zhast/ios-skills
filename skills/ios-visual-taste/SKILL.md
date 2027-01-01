@@ -1,6 +1,7 @@
 ---
 name: ios-visual-taste
 description: Art-direct and visually refine existing native iOS interfaces with a coherent type system, hierarchy, composition, and intentional character across screens.
+license: MIT
 ---
 
 # Native iOS visual taste

@@ -1,6 +1,7 @@
 ---
 name: ios-testflight-release
 description: Prepare, verify and upload a precise iOS candidate using the project's established signing and build-number workflow.
+license: MIT
 ---
 
 # TestFlight and signing

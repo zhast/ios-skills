@@ -1,0 +1,27 @@
+{
+  "name": "ios-skillbook",
+  "owner": {
+    "name": "iOS Skills contributors",
+    "url": "https://github.com/zhast/ios-skills"
+  },
+  "metadata": {
+    "description": "Eleven practical agent skills for designing, testing, and shipping native iOS apps.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ios-skillbook",
+      "source": "./",
+      "description": "Eleven practical agent skills for designing, testing, and shipping native iOS apps.",
+      "version": "1.0.0",
+      "category": "development",
+      "license": "MIT",
+      "keywords": [
+        "ios",
+        "swiftui",
+        "xcode",
+        "app-store"
+      ]
+    }
+  ]
+}

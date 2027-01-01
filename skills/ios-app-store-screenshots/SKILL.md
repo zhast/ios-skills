@@ -1,6 +1,7 @@
 ---
 name: ios-app-store-screenshots
 description: Capture native screens with deterministic demo data, compose a coherent store gallery, and validate upload dimensions and image fidelity.
+license: MIT
 ---
 
 # App Store screenshots

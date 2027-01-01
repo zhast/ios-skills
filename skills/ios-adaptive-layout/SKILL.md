@@ -1,6 +1,7 @@
 ---
 name: ios-adaptive-layout
 description: Diagnose cramped, letterboxed or misplaced controls across orientations, window sizes, compact phones and expanded displays.
+license: MIT
 ---
 
 # Adaptive iPhone and iPad layouts

@@ -1,6 +1,7 @@
 ---
 name: ios-minimal-ui
 description: Simplify copy and visual hierarchy in native iOS flows, including details, empty and error states, without hiding consequential information or breaking accessibility.
+license: MIT
 ---
 
 # Minimal UI that remains honest

@@ -1,6 +1,7 @@
 ---
 name: ios-app-icon-design
 description: Explore distinctive original logo and iOS app-icon concepts, refine vector silhouettes, verify small-size optical quality, and produce native Apple icon assets.
+license: MIT
 ---
 
 # Original app icon craft
