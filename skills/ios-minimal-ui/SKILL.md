@@ -17,7 +17,7 @@ For every label, paragraph, chip, icon, card and action, decide:
 - **Disclose:** let a useful map, chart or metric lead; put methodology, exact counts, timestamps, advanced settings and secondary explanations behind a clearly labeled affordance or in details.
 - **Remove:** duplicate headings, instruction paragraphs repeating a visible control, filler reassurance, generic category tags, decorative information buttons without useful information, and empty containers that preserve a nonexistent state.
 
-Put a confirmation-specific consequence near the actual confirmation, not on an unrelated screen. Never hide subscription prices/trial terms, actual data sharing or recipients, non-obvious location/health consequences, irreversible actions, a limitation that affects a decision, or necessary safety and accessibility information just to achieve a word count.
+Keep necessary context visible when moving secondary explanations into a sheet; fewer words should not mean an isolated screen with a floating label. Put a confirmation-specific consequence near the actual confirmation, not on an unrelated screen. Never hide subscription prices/trial terms, actual data sharing or recipients, non-obvious location/health consequences, irreversible actions, a limitation that affects a decision, or necessary safety and accessibility information just to achieve a word count.
 
 ## State is the design
 

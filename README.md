@@ -22,9 +22,7 @@ gh skill install zhast/ios-skills --all --agent codex
 npx skills add zhast/ios-skills
 ```
 
-<img src="assets/readme/hero.png" alt="Actual native demo captures from Big Numbers, BeatMeter, Screen Time Roulette, and a car-spotting prototype" width="100%">
-
-Most agents can write SwiftUI. Getting the design right, proving the experience works, and shipping the exact build are harder. These are the workflows we use to do all three.
+Most agents can write SwiftUI. Getting the design right, proving the experience works, and shipping the exact build are harder. These are the workflows we use to do all three. The GitHub README and the skill folders are the maintained source; the former static site redirects here.
 
 ## See it work
 
@@ -65,7 +63,7 @@ gh skill install zhast/ios-skills --all --agent codex
 gh skill install zhast/ios-skills ios-visual-taste --agent claude-code
 ```
 
-For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.0`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
+For a user-level installation, add `--scope user`. Pin a [published release](https://github.com/zhast/ios-skills/releases) with `--pin v1.0.1`, or review a skill first using `gh skill preview zhast/ios-skills ios-visual-taste`.
 
 **Skills CLI** ([documentation](https://skills.sh/docs), requires Node.js 22.20 or newer):
 
@@ -147,7 +145,7 @@ The UI verification and adaptive-layout skills check both appearance modes and m
 
 These are local simulator observations, not physical-device frame-rate guarantees. XCTest time includes gesture synthesis and idle waits.
 
-### Screen Time Roulette · App Store creative
+### Screen Time Roulette · early native gallery
 
 <table>
 <tr>
@@ -189,7 +187,9 @@ The skills are deliberately independent so you can add just one to an existing w
 
 ## Contributing
 
-Found a better way to capture shots, diagnose a SwiftUI hitch or avoid a painful release mistake? Open an issue or PR with a reproducible example. Keep instructions focused, verify changing platform requirements against official sources, and never include live credentials or personal data.
+Treat this as a living skill library, not a collection of prompts. After real usage, identify advice that was ignored, redundant, misleading or missing. If a recurring task exposed a gap, add the smallest useful decision rule, example or tested helper to the closest existing skill. Remove stale or duplicated guidance; keep specialized skills that still serve a distinct real task. A design or accessibility fix must improve the actual experience, not merely pass a test.
+
+Open an issue or PR with reproducible evidence. Keep one canonical source for each rule, link optional references at their point of use, verify changing platform requirements against official sources, and test changed helpers/packaging. Never include live credentials, private app code, personal data or unapproved screenshots. Release updates as a versioned snapshot; avoid extra websites or duplicate documentation.
 
 **If this saves you a release-night headache, give the repository a star.** Contributions and improvements are welcome.
 

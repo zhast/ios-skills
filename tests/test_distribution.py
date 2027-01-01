@@ -14,7 +14,7 @@ def manifest(relative):
 class DistributionTests(unittest.TestCase):
     def test_skill_names_and_license(self):
         skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-        self.assertGreaterEqual(len(skills), 11)
+        self.assertTrue(skills)
         for skill in skills:
             with self.subTest(skill=skill.parent.name):
                 text = skill.read_text(encoding="utf-8")
@@ -61,8 +61,37 @@ class DistributionTests(unittest.TestCase):
 
     def test_readme_lists_every_skill(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        actual = {skill.parent.name for skill in (ROOT / "skills").glob("*/SKILL.md")}
+        listed = set(re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", readme))
+        self.assertEqual(listed, actual)
+
+    def test_references_and_scripts_are_reachable(self):
         for skill in (ROOT / "skills").glob("*/SKILL.md"):
-            self.assertIn(f"](skills/{skill.parent.name}/SKILL.md)", readme)
+            docs = {path: path.read_text(encoding="utf-8")
+                    for path in skill.parent.rglob("*.md")}
+            # Supporting resources must be discoverable from the entrypoint
+            # or a reference it leads to, not orphaned duplicated material.
+            reached = {skill}
+            while True:
+                new = {path for path in docs if any(
+                    path != source and (path.name in docs[source] or
+                    path.relative_to(skill.parent).as_posix() in docs[source])
+                    for source in reached)}
+                if new <= reached:
+                    break
+                reached |= new
+            self.assertEqual(reached, set(docs), skill.parent.name)
+            helpers = [path for path in skill.parent.rglob("scripts/*")
+                       if path.is_file() and path.suffix != ".pyc"]
+            for helper in helpers:
+                self.assertTrue(any(helper.name in docs[source] for source in reached), helper)
+
+    def test_readme_assets_exist_and_are_used(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        images = set(re.findall(r'src="(assets/readme/[^"\s]+)"', readme))
+        actual = {path.relative_to(ROOT).as_posix()
+                  for path in (ROOT / "assets/readme").glob("*.png")}
+        self.assertEqual(images, actual)
 
 
 if __name__ == "__main__":
