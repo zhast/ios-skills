@@ -26,6 +26,30 @@ func testDetailsSheetHitches() throws {
 
 Use a supported Xcode/OS: the installed iOS 27.2 SDK declares this metric iOS 26+ and requires the application argument. On older runtimes measure comparable motion with supported metrics and recordings; do not silently count a skipped measurement as a pass. Adapt identifiers and fixture setup to the actual screen; ensure the loop returns to the same state, and exclude setup outside measured work. Verify this actually animates and changes the UI, not a no-op. XCTest time includes gesture synthesis and idle waits; hitch metrics plus matched video evidence help distinguish render interruptions from other waits. Calibrate thresholds to repeated known-good and known-bad runs, not a universal magic value. A canceled run, unsupported simulator metric or broken result bundle is not a product failure or a pass.
 
+## Preserve native frame timestamps
+
+For craft/continuity review, keep the original capture and record actual video presentation timestamps (PTS), not the advertised or average frame rate. Native clips may be variable frame rate or omit/repeat presented frames. Where FFmpeg is already available, the following exports each decoded frame without inventing a fixed capture cadence (tested with a synthetic variable-frame-rate clip).
+
+```sh
+# VIDEO is the unedited native recording; OUT is a fresh directory.
+mkdir -p "$OUT"
+ffprobe -v error -select_streams v:0 -show_frames \
+  -show_entries frame=pts_time,best_effort_timestamp_time,duration_time \
+  -of json "$VIDEO" > "$OUT/pts.json"
+ffmpeg -hide_banner -loglevel error -i "$VIDEO" -map 0:v:0 \
+  -fps_mode passthrough -start_number 0 "$OUT/frame-%06d.png"
+# Example contact sheet from three already-extracted indices (not a frame-rate conversion).
+ffmpeg -hide_banner -loglevel error -start_number 0 -i "$OUT/frame-%06d.png" \
+  -vf "select='eq(n,0)+eq(n,4)+eq(n,10)',scale=240:-2,tile=3x1" \
+  -frames:v 1 "$OUT/selected-sheet.png"
+```
+
+Use `pts.json` to match sequential extracted images to decoded timestamps; verify count, ordering and duration on the actual capture before making a claim. Record missing/best-effort timestamps as such; do not silently replace them with frame number ÷ assumed FPS. Compare the same elapsed time relative to the actual trigger across takes, preserving original PTS and offset. Choose indices from that record, label each tile with actual timestamp, and retain original-size frames and unedited 1× clips. The example sheet uses existing images only; its rescaled tiles are diagnostic. Inspect the full start/interrupt/pause/resume/settle windows, including adjacent encoded frames near any suspected discontinuity. A constant-rate `fps` filter or output `-r` may duplicate/drop images and cannot be presented as new captured frames, actual device refresh rate or proof of ProMotion. Confirm supported flags on the installed FFmpeg version or use native playback/frame inspection without installing new tools.
+
+Watch for transient blank hero, flash, clipped/merged geometry or unexpected disappearance **between** apparently correct static/returned states. Fail the affected visual transition if an actual native capture shows it, even when final-state snapshots and pose math pass. If also present in known-good, distinguish inherited defect from candidate regression; compare duration/frequency only under matched captures, and do not promote an apparent worsening without resolving or explaining the evidence. Native video observations and geometry checks are distinct from Instruments/device frame pacing and energy proof.
+
+References for extraction: [FFmpeg frame-rate modes](https://ffmpeg.org/ffmpeg.html) and [FFprobe frame/entry reporting](https://ffmpeg.org/ffprobe-all.html).
+
 ## Find the reason for the hitch
 
 1. Use the [SwiftUI instrument (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/306/) to correlate updates with mutations, long body evaluations and interactive timing. Inspect view identity, expensive calculations in body, repeated grouping, broad observation and eager list/layout work. Localize `@Observable` dependencies to the properties a view actually reads. During a narrowly scoped debug investigation, the underscored `Self._logChanges()` helper may expose why a view invalidates if supported by the toolchain; never depend on it in shipping code.

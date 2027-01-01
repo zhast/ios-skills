@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Twelve practical agent skills for designing, testing, and shipping native iOS apps.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "ios-skillbook",
       "source": "./",
       "description": "Twelve practical agent skills for designing, testing, and shipping native iOS apps.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "development",
       "license": "MIT",
       "keywords": [

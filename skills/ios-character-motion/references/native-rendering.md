@@ -17,6 +17,12 @@ See [Apple's animation model](https://developer.apple.com/documentation/swiftui/
 
 Use a stable view identity around the render surface. Drive the schedule only while visible and active; the minimum interval is an upper bound on requested frequency, not a guaranteed 60/120 Hz. The display schedule is separate from sensor signal semantics. On each draw sample an elapsed-time or signal phase anchor (monotonic for actual rate integration; a timeline date is a display scheduling input rather than a monotonic clock). Derive body pose, expression, contacts, limb positions and secondary motion from that sample. Do not write `@State` every frame or create a new view identity/timer to retrigger the scene. Store event anchors only when events actually occur, and use fixed-time overrides for regression evidence.
 
+Use a monotonic elapsed-time anchor (e.g. `ContinuousClock` where appropriate) for actual rate integration and interruption; the `TimelineView.Context.date` is a scheduling input, not a monotonic clock. Keep fixed-time overrides pure and choose explicitly how pause/resume freezes phase or catches up; reject unintended negative/large phase jumps after a clock change.
+
+In multitrack acting, distinguish a **passing** key (preserve intended incoming/outgoing slope through it) from a deliberately stopped key or hold. A contact may legitimately change velocity; do not zero every endpoint or smooth away impact. Delayed appendages/counter-motion may sample a bounded earlier parent pose, but planted feet and held props remain constrained to their world-space contact; check joints and arcs after the delay. Clip pupil motion within each local eye, keep lid/face details coherent through closed/open states, and lead with posture/ears on characters without eyes.
+
+If a deformation is described as area-preserving, a positive local 2D affine scale requires `sx * sy = 1`; for `sy`, that means `sx = 1 / sy`. An idealized 3D affine volume preserves `sx * sy * sz = 1` (equal lateral scales would be `1 / sqrt(sy)`). Real art and rigged geometry may intentionally depart from these approximations; do not call a stylistic exponent exact volume preservation.
+
 Draw normalized paths inside Canvas with a saved/copyable local graphics context for each transform group:
 
 - Keep habitat, floor, camera and surrounding UI in world space. Translate to the character anchor, apply body lean and a modest volume-preserving squeeze/stretch in body space around a deliberate contact pivot, then draw the body.
